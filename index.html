@@ -162,22 +162,69 @@
 
 
         class EmployeePayroll {
+
+            constructor() {
+                this._name = "";
+                this._profilePic = "";
+                this._gender = "";
+                this._department = [];
+                this._salary = "";
+                this._notes = "";
+                this._startDate = "";
+            }
+
+            // ----------- NAME -----------
+            get name() { return this._name; }
             set name(name) {
                 let regex = /^[A-Z][a-zA-Z ]{2,}$/;
                 if (!regex.test(name)) throw "Invalid Name!";
                 this._name = name;
             }
 
-            set startDate(date) {
-                let today = new Date();
-                if (date > today) throw "Future date not allowed";
+            // ----------- PROFILE PIC -----------
+            get profilePic() { return this._profilePic; }
+            set profilePic(pic) {
+                this._profilePic = pic;
+            }
 
-                let diff = (today - date) / (1000 * 60 * 60 * 24);
-                if (diff > 30) throw "Start date must be within 30 days";
+            // ----------- GENDER -----------
+            get gender() { return this._gender; }
+            set gender(gender) {
+                this._gender = gender;
+            }
+
+            // ----------- DEPARTMENT -----------
+            get department() { return this._department; }
+            set department(deptList) {
+                this._department = deptList;
+            }
+
+            // ----------- SALARY -----------
+            get salary() { return this._salary; }
+            set salary(sal) {
+                this._salary = sal;
+            }
+
+            // ----------- NOTES -----------
+            get notes() { return this._notes; }
+            set notes(notes) {
+                this._notes = notes;
+            }
+
+            // ----------- START DATE -----------
+            get startDate() { return this._startDate; }
+            set startDate(date) {
+
+                const today = new Date();
+                const diff = (today - date) / (1000 * 60 * 60 * 24);
+
+                if (diff < 0) throw "Future date not allowed!";
+                if (diff > 30) throw "Start date must be within 30 days!";
 
                 this._startDate = date;
             }
         }
+
 
         document.getElementById("payrollForm").addEventListener("submit", function(e) {
             e.preventDefault();
